@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#b9e5fb">
+  <meta name="description" content="拾途（Revia）隐私政策 — 了解照片、位置元数据和本机数据如何被使用与保护。">
+  <title>拾途（Revia）隐私政策</title>
+  <style>
+    :root {
+      --sky: #a9ddf8;
+      --sky-deep: #55bbed;
+      --ink: #111719;
+      --muted: #637079;
+      --paper: rgba(255, 255, 255, .88);
+      --line: rgba(26, 77, 103, .13);
+      --red: #ff3941;
+      --shadow: 0 28px 90px rgba(24, 94, 130, .16);
+      --radius: 34px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: #f7fbfd;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: ui-rounded, "SF Pro Rounded", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.78;
+      background:
+        radial-gradient(circle at 50% -8%, rgba(255,255,255,.95) 0 7%, transparent 36%),
+        linear-gradient(180deg, var(--sky) 0, #dff3fd 23rem, #f7fbfd 46rem);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .28;
+      background-image:
+        linear-gradient(118deg, transparent 44%, rgba(56,153,202,.18) 44.4%, transparent 45%),
+        linear-gradient(32deg, transparent 67%, rgba(56,153,202,.14) 67.3%, transparent 67.8%);
+      background-size: 320px 240px, 420px 300px;
+      mask-image: linear-gradient(to bottom, #000, transparent 54rem);
+    }
+
+    a { color: #087bb4; text-underline-offset: 3px; }
+    a:hover { color: #045f8d; }
+
+    .shell {
+      position: relative;
+      width: min(100% - 32px, 920px);
+      margin: 0 auto;
+      padding: 36px 0 80px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 52px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-height: 52px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 92px;
+      height: auto;
+    }
+
+    .language-switch {
+      display: inline-flex;
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 999px;
+      background: rgba(255,255,255,.48);
+      box-shadow: 0 8px 24px rgba(44,117,153,.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .language-switch button {
+      min-width: 76px;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      color: #3d5967;
+      background: transparent;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .language-switch button[aria-selected="true"] {
+      color: white;
+      background: #111;
+      box-shadow: 0 7px 18px rgba(17,17,17,.16);
+    }
+
+    .hero {
+      padding: 92px 16px 58px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: #237da8;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      opacity: .45;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 74px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .hero p {
+      width: min(100%, 600px);
+      margin: 24px auto 0;
+      color: #52636b;
+      font-size: clamp(16px, 2.4vw, 19px);
+    }
+
+    .policy-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(24px);
+    }
+
+    .policy-card::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      top: -210px;
+      right: -160px;
+      border: 58px solid rgba(85,187,237,.12);
+      border-radius: 50%;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border-bottom: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .summary div {
+      padding: 24px 26px;
+      background: rgba(255,255,255,.64);
+    }
+
+    .summary strong,
+    .summary span { display: block; }
+    .summary strong { font-size: 14px; }
+    .summary span { margin-top: 3px; color: var(--muted); font-size: 13px; }
+
+    .content { padding: 30px clamp(24px, 6vw, 66px) 62px; }
+
+    .notice {
+      margin: 0 0 34px;
+      padding: 20px 22px;
+      border-left: 4px solid var(--sky-deep);
+      border-radius: 0 18px 18px 0;
+      color: #315462;
+      background: rgba(85,187,237,.1);
+      font-size: 14px;
+    }
+
+    section {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    section:first-of-type { border-top: 0; }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(23px, 3.8vw, 30px);
+      line-height: 1.3;
+      letter-spacing: -.025em;
+    }
+
+    h3 { margin: 22px 0 8px; font-size: 17px; }
+    p { margin: 10px 0; }
+    ul { margin: 12px 0; padding-left: 1.25em; }
+    li + li { margin-top: 9px; }
+
+    .plain-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .plain-list li {
+      margin: 0;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.52);
+    }
+
+    .plain-list strong { display: block; margin-bottom: 4px; }
+    .plain-list span { color: var(--muted); font-size: 14px; }
+
+    .contact {
+      padding: 24px;
+      border-radius: 22px;
+      background: #111;
+      color: white;
+    }
+
+    .contact a { color: #8bd6fa; }
+
+    footer {
+      padding: 30px 10px 0;
+      color: #637079;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    [hidden] { display: none !important; }
+
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 680px) {
+      .shell { width: min(100% - 20px, 920px); padding-top: 18px; }
+      .topbar { align-items: flex-start; }
+      .brand-logo { width: 82px; }
+      .language-switch button { min-width: 62px; padding: 0 11px; }
+      .hero { padding: 72px 8px 44px; }
+      .summary { grid-template-columns: 1fr; }
+      .summary div { padding: 16px 22px; }
+      .plain-list { grid-template-columns: 1fr; }
+      .policy-card { border-radius: 26px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      body { background: white; }
+      body::before, .language-switch { display: none; }
+      .shell { width: 100%; padding: 0; }
+      .hero { padding: 30px 0; }
+      .policy-card { border: 0; box-shadow: none; }
+      .content { padding: 20px 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="拾途 Revia">
+        <img class="brand-logo" src="shitu-logo.svg" alt="拾途 Revia">
+      </div>
+      <div class="language-switch" role="tablist" aria-label="Language">
+        <button type="button" role="tab" data-lang="zh" aria-selected="true">中文</button>
+        <button type="button" role="tab" data-lang="en" aria-selected="false">English</button>
+      </div>
+    </header>
+
+    <div class="hero" data-copy="zh">
+      <div class="eyebrow">Privacy by design</div>
+      <h1>隐私，是旅程的一部分</h1>
+      <p>拾途帮助你从自己的照片中重新发现旅程。我们坚持尽可能在设备本地处理数据，让你的回忆仍然属于你。</p>
+    </div>
+    <div class="hero" data-copy="en" hidden>
+      <div class="eyebrow">Privacy by design</div>
+      <h1>Your journeys stay yours</h1>
+      <p>Revia helps you rediscover journeys from your own photo library. We process data on your device wherever possible, so your memories remain yours.</p>
+    </div>
+
+    <article class="policy-card">
+      <div class="summary" data-copy="zh">
+        <div><strong>生效日期</strong><span>2026 年 8 月 27 日</span></div>
+        <div><strong>当前版本</strong><span>1.0</span></div>
+        <div><strong>核心原则</strong><span>本机优先 · 不追踪 · 无广告</span></div>
+      </div>
+      <div class="summary" data-copy="en" hidden>
+        <div><strong>Effective date</strong><span>August 27, 2026</span></div>
+        <div><strong>Version</strong><span>1.0</span></div>
+        <div><strong>Our principles</strong><span>On-device first · No tracking · No ads</span></div>
+      </div>
+
+      <div class="content" data-copy="zh">
+        <p class="notice">本政策适用于 iOS 应用“拾途”（英文名 Revia，以下简称“拾途”）。使用拾途即表示你已阅读并理解本政策。系统权限始终由你控制。</p>
+
+        <section>
+          <h2>1. 我们处理哪些信息</h2>
+          <h3>照片与视频资料</h3>
+          <p>在你授权后，拾途会访问你选择允许的照片和视频，包括拍摄时间、照片中保存的位置元数据、媒体类型、尺寸以及 Live Photo 等资源。这些信息用于识别旅程、整理相册、展示大图与 Live Photo、生成小旅物以及制作分享图片。</p>
+          <p>你可以授予完全访问、有限照片访问，或拒绝授权。拾途不会绕过你的系统权限选择，也不会请求持续或实时的设备定位权限；旅程位置主要来自照片自身包含的位置元数据。</p>
+
+          <h3>设备动作信息</h3>
+          <p>当你使用透明贴纸预览等相关效果时，拾途可能读取设备姿态或动作数据，用于在屏幕上呈现自然的倾斜互动。该数据仅用于即时交互，不会由拾途开发者接收或用于追踪。</p>
+
+          <h3>本地生成的数据</h3>
+          <p>拾途会在 App 的本地容器中保存旅程识别结果、候选或已确认的常驻地、地点名称缓存、封面选择、小旅物、验证状态和必要的性能诊断信息。这些数据用于保持功能连续性并减少重复处理。</p>
+        </section>
+
+        <section>
+          <h2>2. 数据如何被使用</h2>
+          <ul class="plain-list">
+            <li><strong>发现旅程</strong><span>根据照片时间与位置线索，在设备上识别旅行片段。</span></li>
+            <li><strong>组织与展示</strong><span>生成旅程、地点、年份、相册和路线视图。</span></li>
+            <li><strong>制作小旅物</strong><span>从你选择的照片生成并保存本地贴纸与分享图。</span></li>
+            <li><strong>改善稳定性</strong><span>使用本地缓存和本地性能信息减少重复加载与卡顿。</span></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. 网络与 Apple 系统服务</h2>
+          <p>拾途目前不运营账户系统、广告系统、分析平台或由拾途开发者控制的数据服务器。App 的部分功能仍可能通过以下 Apple 系统服务访问网络：</p>
+          <ul>
+            <li><strong>iCloud 照片：</strong>当原始照片或 Live Photo 资源仅保存在 iCloud 中时，Photos 框架可能按你的系统设置下载所需资源。</li>
+            <li><strong>Apple 地图与地理编码：</strong>MapKit、Core Location 地理编码和路线服务可能处理照片位置坐标、地点查询或路线端点，以返回地点名称、兴趣点和路线。</li>
+          </ul>
+          <p>这些 Apple 服务对数据的处理受 Apple 的条款与隐私政策约束。拾途开发者不接收 Apple 独立收集的数据。</p>
+        </section>
+
+        <section>
+          <h2>4. 分享与第三方 App</h2>
+          <p>只有当你主动点击分享时，拾途才会调用 iOS 系统分享面板。你选择的图片和分享内容会交给你所选择的目标 App 或服务。分享完成后的数据处理由相应目标 App 或服务的隐私政策约束；若你取消分享，拾途不会主动发送分享内容。</p>
+        </section>
+
+        <section>
+          <h2>5. 我们不做什么</h2>
+          <ul>
+            <li>不使用广告，也不创建广告画像。</li>
+            <li>不跨其他公司拥有的 App 或网站追踪你。</li>
+            <li>不出售你的照片、位置或其他个人信息。</li>
+            <li>不将完整照片或视频上传到拾途开发者控制的服务器。</li>
+            <li>不使用第三方分析或广告 SDK。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>6. 保存、删除与权限控制</h2>
+          <p>拾途生成的旅程、缓存和小旅物等数据保存在设备上的 App 容器中，通常会保留到你在 App 内删除相应内容、系统清理缓存，或卸载拾途为止。卸载 App 会删除其本地容器，但不会删除你系统照片图库中的原始照片和视频。</p>
+          <p>你可以随时在“系统设置 → 隐私与安全性 → 照片 → 拾途”中修改或撤销照片权限。有限照片访问用户也可以调整允许拾途访问的项目。删除或修改目标 App 中已分享的数据，需要在该目标 App 中完成。</p>
+        </section>
+
+        <section>
+          <h2>7. 安全与儿童隐私</h2>
+          <p>我们通过 iOS 沙盒、系统权限和尽可能本机处理的设计来降低数据风险，但任何技术都无法保证绝对安全。拾途并非面向儿童设计，也不会有意收集儿童的个人信息。</p>
+        </section>
+
+        <section>
+          <h2>8. 政策更新</h2>
+          <p>当功能、数据处理方式或法律要求发生变化时，我们可能更新本政策。更新后的版本会发布在本页面，并注明新的生效日期。重大变化会在合理可行的范围内通过 App 或产品页面提示。</p>
+        </section>
+
+        <section>
+          <h2>9. 联系我们</h2>
+          <div class="contact">
+            <p>如果你对本隐私政策、权限或本地数据删除有疑问，请联系：</p>
+            <p><a href="mailto:kevin17hou@gmail.com">kevin17hou@gmail.com</a></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="content" data-copy="en" lang="en" hidden>
+        <p class="notice">This policy applies to the iOS app Revia, known as “拾途” in Chinese. By using Revia, you acknowledge that you have read and understood this policy. You remain in control of system permissions at all times.</p>
+
+        <section>
+          <h2>1. Information we process</h2>
+          <h3>Photos and videos</h3>
+          <p>With your permission, Revia accesses the photos and videos you allow, including capture dates, embedded location metadata, media type, dimensions, and resources such as Live Photos. We use this information to identify journeys, organize albums, display photos and Live Photos, create keepsakes, and generate share images.</p>
+          <p>You may grant full access, limited photo access, or deny access. Revia does not bypass your system permission choices and does not request continuous or live device location. Journey locations primarily come from metadata embedded in your photos.</p>
+
+          <h3>Device motion</h3>
+          <p>When you use effects such as transparent sticker previews, Revia may read device attitude or motion data to create a natural tilt interaction. This information is used only for the immediate interaction and is not received by the Revia developer or used for tracking.</p>
+
+          <h3>Locally generated information</h3>
+          <p>Revia stores journey recognition results, candidate or confirmed home areas, cached place names, cover selections, keepsakes, validation state, and necessary performance diagnostics inside the app’s local container. This information maintains continuity and reduces repeated processing.</p>
+        </section>
+
+        <section>
+          <h2>2. How information is used</h2>
+          <ul class="plain-list">
+            <li><strong>Discover journeys</strong><span>Identify travel segments on your device from photo time and location clues.</span></li>
+            <li><strong>Organize and present</strong><span>Create journey, place, year, album, and route views.</span></li>
+            <li><strong>Create keepsakes</strong><span>Generate local stickers and share images from photos you select.</span></li>
+            <li><strong>Improve reliability</strong><span>Use local caches and local performance information to reduce repeated work and stutter.</span></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Network access and Apple services</h2>
+          <p>Revia currently does not operate an account system, advertising system, analytics platform, or developer-controlled data server. Some features may still access the network through Apple system services:</p>
+          <ul>
+            <li><strong>iCloud Photos:</strong> when original photos or Live Photo resources are stored only in iCloud, the Photos framework may download required resources according to your system settings.</li>
+            <li><strong>Apple Maps and geocoding:</strong> MapKit, Core Location geocoding, and directions services may process photo coordinates, place queries, or route endpoints to return place names, points of interest, and routes.</li>
+          </ul>
+          <p>Apple’s handling of information through these services is governed by Apple’s terms and privacy policy. The Revia developer does not receive data independently collected by Apple.</p>
+        </section>
+
+        <section>
+          <h2>4. Sharing and third-party apps</h2>
+          <p>Revia opens the iOS system share sheet only when you choose to share. The images and content you select are provided to the destination app or service you choose. Their subsequent handling is governed by their own privacy policies. If you cancel sharing, Revia does not independently send the share content.</p>
+        </section>
+
+        <section>
+          <h2>5. What we do not do</h2>
+          <ul>
+            <li>We do not serve advertising or build advertising profiles.</li>
+            <li>We do not track you across apps or websites owned by other companies.</li>
+            <li>We do not sell your photos, location, or other personal information.</li>
+            <li>We do not upload complete photos or videos to a server controlled by the Revia developer.</li>
+            <li>We do not include third-party analytics or advertising SDKs.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>6. Retention, deletion, and permission controls</h2>
+          <p>Journeys, caches, keepsakes, and other information created by Revia remain in the app’s local container until you delete relevant content in the app, the system clears cached data, or you uninstall Revia. Uninstalling the app removes its local container but does not delete original photos or videos from your system photo library.</p>
+          <p>You can change or revoke photo access at any time in Settings → Privacy &amp; Security → Photos → Revia. If you use limited photo access, you can also adjust which items Revia may access. To remove information already shared to another app, use the controls provided by that destination app.</p>
+        </section>
+
+        <section>
+          <h2>7. Security and children’s privacy</h2>
+          <p>We reduce risk through the iOS sandbox, system permissions, and on-device processing wherever possible. However, no technology can guarantee absolute security. Revia is not directed to children and does not knowingly collect children’s personal information.</p>
+        </section>
+
+        <section>
+          <h2>8. Changes to this policy</h2>
+          <p>We may update this policy when our features, data practices, or legal obligations change. The revised version will be published on this page with a new effective date. Where reasonably practical, material changes will also be communicated through the app or product page.</p>
+        </section>
+
+        <section>
+          <h2>9. Contact us</h2>
+          <div class="contact">
+            <p>For questions about this policy, permissions, or deletion of local data, contact:</p>
+            <p><a href="mailto:kevin17hou@gmail.com">kevin17hou@gmail.com</a></p>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <footer>
+      <span data-copy="zh">© 2026 拾途（Revia）。本页面不使用 Cookie、广告或分析工具。</span>
+      <span data-copy="en" lang="en" hidden>© 2026 Revia. This page uses no cookies, advertising, or analytics.</span>
+    </footer>
+  </main>
+
+  <script>
+    const controls = [...document.querySelectorAll('[data-lang]')];
+    const copies = [...document.querySelectorAll('[data-copy]')];
+
+    function showLanguage(language) {
+      const selected = language === 'en' ? 'en' : 'zh';
+      document.documentElement.lang = selected === 'zh' ? 'zh-CN' : 'en';
+      document.title = selected === 'zh'
+        ? '拾途（Revia）隐私政策'
+        : 'Revia Privacy Policy';
+      controls.forEach((button) => {
+        button.setAttribute('aria-selected', String(button.dataset.lang === selected));
+      });
+      copies.forEach((node) => {
+        node.hidden = node.dataset.copy !== selected;
+      });
+      history.replaceState(null, '', selected === 'en' ? '#en' : '#zh');
+    }
+
+    controls.forEach((button) => {
+      button.addEventListener('click', () => showLanguage(button.dataset.lang));
+    });
+
+    const initialLanguage = location.hash === '#en'
+      ? 'en'
+      : (location.hash === '#zh' ? 'zh' : (navigator.language.startsWith('zh') ? 'zh' : 'en'));
+    showLanguage(initialLanguage);
+  </script>
+</body>
+</html>
